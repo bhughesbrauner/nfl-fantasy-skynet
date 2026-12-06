@@ -142,14 +142,13 @@ describe("dry run (no flags)", () => {
 });
 
 describe("--auto (scheduled run)", () => {
-  test("exits quietly when no game kicks off inside the window", () => {
-    const r = run(["--auto"], { events: farAway(), rosters: [BEFORE] });
-    assert.equal(r.status, 0);
-    assert.match(r.out, /Nothing to do/);
-    assert.equal(r.posts.length, 0);
+  test("sends the lineup change when no game is soon", () => {
+    const r = run(["--auto"], { events: farAway(), rosters: [BEFORE, BEFORE, AFTER_LOVE_STARTS] });
+    assert.equal(r.status, 0, r.out);
+    assert.equal(r.posts.length, 1);
   });
 
-  test("when a kickoff is inside the window, sends the lineup change", () => {
+  test("sends the lineup change when a kickoff is soon", () => {
     const r = run(["--auto"], { events: inWindow(), rosters: [BEFORE, BEFORE, AFTER_LOVE_STARTS] });
     assert.equal(r.status, 0, r.out);
     assert.equal(r.posts.length, 1);
@@ -164,7 +163,7 @@ describe("--auto (scheduled run)", () => {
     assert.equal(r.posts[0].headers["Content-Type"], "application/json");
   });
 
-  test("a kickoff in the window with nothing to change sends nothing", () => {
+  test("with nothing to change, sends nothing", () => {
     const r = run(["--auto"], { events: inWindow(), rosters: [AFTER_LOVE_STARTS] });
     assert.equal(r.status, 0);
     assert.match(r.out, /already matches the optimum/);
