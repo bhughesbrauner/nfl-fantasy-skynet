@@ -7,7 +7,6 @@ on:
     # BEGIN generated schedule
     - cron: "0 17 20 12 *"
     - cron: "0 21 19 12 *"
-    - cron: "15 0 18 12 *"
     - cron: "15 0 22 12 *"
     - cron: "20 0 20 12 *"
     - cron: "20 0 21 12 *"
