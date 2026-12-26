@@ -7,11 +7,9 @@ on:
     # BEGIN generated schedule
     - cron: "0 0 27 12 *"
     - cron: "0 17 27 12 *"
-    - cron: "15 0 26 12 *"
     - cron: "15 0 29 12 *"
     - cron: "20 0 28 12 *"
     - cron: "25 20 27 12 *"
-    - cron: "30 20 25 12 *"
     - cron: "30 20 26 12 *"
     - cron: "5 20 27 12 *"
     # END generated schedule
